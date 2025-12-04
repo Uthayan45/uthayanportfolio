@@ -1,0 +1,82 @@
+/* 🌈 Global Theme Setup */
+:root {
+  --primaryFont: 'Poppins', sans-serif;
+  --color1: #3a0d46;
+  --color2: #5a189a;
+  --textColor: #ffffff;
+}
+
+/* 🖥️ Body Background Animation */
+body {
+  font-family: var(--primaryFont);
+  background: linear-gradient(145deg, var(--color1), var(--color2));
+  background-size: 300% 300%;
+  animation: bgFlow 12s ease-in-out infinite;
+  color: var(--textColor);
+  margin: 0;
+  padding: 0;
+  transition: background 0.5s ease;
+}
+
+/* 🌊 Smooth Gradient Animation */
+@keyframes bgFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 💫 Bold Glowing Heading Text */
+h1, h2, h3 {
+  font-weight: 900;
+  text-align: center;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.3),
+    0 0 20px #5a189a,
+    0 0 30px #9d4edd,
+    0 0 40px #5a189a;
+  animation: glowShift 3s ease-in-out infinite alternate;
+}
+
+/* ✨ Glow Animation */
+@keyframes glowShift {
+  0% {
+    text-shadow:
+      0 0 10px rgba(255, 255, 255, 0.3),
+      0 0 20px #5a189a,
+      0 0 30px #9d4edd;
+  }
+  100% {
+    text-shadow:
+      0 0 15px rgba(255, 255, 255, 0.5),
+      0 0 35px #9d4edd,
+      0 0 50px #b5179e;
+  }
+}
+
+/* 🌐 Responsive Typography */
+@media (max-width: 1200px) {
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.4rem; }
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 2.3rem; }
+  h2 { font-size: 1.9rem; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.6rem; }
+}
+
+/* 🩵 Smooth Hover Transitions */
+button, a {
+  transition: all 0.3s ease;
+}
+
+button:hover, a:hover {
+  filter: brightness(1.2);
+}

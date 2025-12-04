@@ -1,0 +1,89 @@
+/* ==============================
+   BACK TO TOP BUTTON (ANIMATED)
+   ============================== */
+.backToTop {
+  position: fixed;
+  right: 25px;
+  bottom: 60px;
+  font-size: 3rem;
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: floatIn 0.8s ease forwards 0.5s;
+}
+
+/* Button Styling */
+.backToTop button {
+  outline: none;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(145deg, #3a0d46, #5a189a);
+  color: #fff;
+  border-radius: 50%;
+  padding: 18px 22px;
+  box-shadow: 0 8px 25px rgba(255, 77, 90, 0.4);
+  transition: all 0.35s ease;
+  position: relative;
+}
+
+/* Hover Animation */
+.backToTop button:hover {
+  transform: scale(1.15) rotate(10deg);
+  box-shadow: 0 0 25px rgba(255, 184, 77, 0.8),
+              0 0 50px rgba(255, 77, 90, 0.6);
+  background: linear-gradient(145deg, #b5179e, #7209b7, #4361ee);
+}
+
+/* Pulse Glow Effect */
+.backToTop button::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,184,77,0.4) 0%, transparent 70%);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.backToTop button:hover::after {
+  opacity: 1;
+  animation: pulseGlow 1.2s ease-in-out infinite;
+}
+
+/* Floating animation when visible */
+@keyframes floatIn {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle pulse */
+@keyframes pulseGlow {
+  0% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 0.3; }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+
+/* Floating idle motion (optional subtle bounce) */
+@keyframes floatIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.backToTop button {
+  animation: floatIdle 3s ease-in-out infinite;
+}
+
+/* Responsive */
+@media screen and (max-width: 800px) {
+  .backToTop {
+    right: 10px;
+    bottom: 45px;
+    font-size: 2.5rem;
+  }
+  .backToTop button {
+    padding: 15px 18px;
+  }
+}

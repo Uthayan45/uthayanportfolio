@@ -1,0 +1,173 @@
+/* ===========================
+   PROJECTS SECTION
+=========================== */
+.projects {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 2rem;
+    background: linear-gradient(135deg, #2a0d46, #5a189a, #7209b7);
+    background-size: 400% 400%;
+    animation: projectsBgShift 15s ease infinite;
+    color: #fff;
+}
+
+/* Animated gradient background */
+@keyframes projectsBgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Header */
+.projects--header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 1rem;
+    animation: fadeInDown 1s ease forwards;
+    opacity: 0;
+}
+
+.projects--header h1 {
+    margin-bottom: 40px;
+    font-size: 3.5rem;
+    font-family: var(--primaryFont);
+    color: #ff4ede; /* vibrant heading color */
+    text-shadow: 0 0 12px #ff4ede, 0 0 20px #7209b7, 0 0 25px #4361ee;
+    animation: projectsGlow 2s ease-in-out infinite alternate;
+}
+
+/* Glow animation */
+@keyframes projectsGlow {
+    0% { text-shadow: 0 0 8px #ff4ede, 0 0 16px #7209b7; }
+    50% { text-shadow: 0 0 16px #7209b7, 0 0 28px #4361ee; }
+    100% { text-shadow: 0 0 20px #4361ee, 0 0 30px #7209b7, 0 0 35px #ff4ede; }
+}
+
+/* Body container */
+.projects--body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.projects--bodyContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4.5rem;
+    width: 100%;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s ease forwards;
+    opacity: 0;
+}
+
+/* Individual project card hover */
+.project-card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 1.5rem;
+    width: 280px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.project-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(107,50,255,0.5);
+    background: rgba(180,90,255,0.15);
+}
+
+/* View all button */
+.projects--viewAll {
+    width: 100%;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    animation: fadeInUp 1.2s ease forwards;
+    opacity: 0;
+}
+
+.projects--viewAll a button {
+    outline: none;
+    border: none;
+    width: 150px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 45px;
+    font-size: 1.05rem;
+    font-family: var(--primaryFont);
+    font-weight: 500;
+    padding-left: 1.5rem;
+    cursor: pointer;
+    background: linear-gradient(90deg, #b5179e, #7209b7);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(107,50,255,0.4);
+    transition: all 0.4s ease;
+}
+
+.projects--viewAll a button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(180,90,255,0.6);
+}
+
+/* ---------------------------
+   ANIMATIONS
+--------------------------- */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------------
+   RESPONSIVE DESIGN
+--------------------------- */
+@media screen and (max-width: 992px) {
+    .projects--bodyContainer {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3rem;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .projects--header h1 {
+        font-size: 3rem;
+        margin-bottom: 30px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .projects--header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+    .projects--viewAll {
+        position: relative;
+        margin-top: 4rem;
+    }
+    .projects--viewAll a {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}

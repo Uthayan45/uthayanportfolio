@@ -1,0 +1,132 @@
+/* ================================
+   GLOBAL FONTS
+=================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Text:wght@100;300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100;300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,200;1,300;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&display=swap');
+
+@font-face {
+  font-family: 'BestermindRegular';
+  src: url('./assets/fonts/Bestermind/BestermindRegular.ttf') format('truetype');
+}
+
+/* ================================
+   GLOBAL RESET & BASE STYLE
+=================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 🌈 BODY BACKGROUND MERGED WITH TWO COLORS */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(145deg, #3a0d46, #5a189a);
+  background-size: 300% 300%;
+  animation: bgFlow 12s ease-in-out infinite;
+  color: #ffffff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* 🌊 SMOOTH BACKGROUND ANIMATION */
+@keyframes bgFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🔗 LINKS */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #ffb3ff;
+}
+
+/* ================================
+   SCROLLBAR DESIGN
+=================================== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3a0d46, #5a189a);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #5a189a, #3a0d46);
+}
+
+/* ================================
+   IMAGE PROTECTION
+=================================== */
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ================================
+   TEXT SELECTION COLOR
+=================================== */
+::selection {
+  background: #5a189a;
+  color: #fff;
+}
+
+/* ================================
+   SMOOTH HOVER EFFECT
+=================================== */
+button, a, .btn {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+button:hover, a:hover, .btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+}
+
+/* ================================
+   RESPONSIVE ADJUSTMENTS
+=================================== */
+@media screen and (max-width: 400px) {
+  body {
+    overflow-x: hidden;
+    font-size: 0.95rem;
+  }
+}
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 480px)
+  and (-webkit-device-pixel-ratio: 2) {
+  body {
+    overflow-x: hidden;
+  }
+}

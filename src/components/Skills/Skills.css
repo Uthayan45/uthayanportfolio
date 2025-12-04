@@ -1,0 +1,155 @@
+/* ===========================
+   SKILLS SECTION - INFINITE SCROLL
+=========================== */
+.skills {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 60vh;
+  padding: 3rem 2rem 2rem 2rem;
+   background: linear-gradient(145deg, #3a0d46, #5a189a);
+  background-size: 400% 400%;
+  animation: skillsGradient 7s ease infinite;
+  color: #fff;
+  overflow: hidden;
+}
+
+@keyframes skillsGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ✨ Bright Glowing Heading */
+.skillsHeader h2 {
+  font-family: var(--primaryFont, 'Poppins', sans-serif);
+  font-weight: 800;
+  font-size: 3.8rem;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 0 10px #b5179e,
+               0 0 20px #7209b7,
+               0 0 30px #4895ef,
+               0 0 40px #b5179e,
+               0 0 60px #7209b7;
+  animation: glowTitle 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowTitle {
+  0% { text-shadow: 0 0 10px #b5179e, 0 0 20px #7209b7; }
+  50% { text-shadow: 0 0 25px #7209b7, 0 0 40px #4895ef; }
+  100% { text-shadow: 0 0 35px #b5179e, 0 0 50px #4895ef; }
+}
+
+/* Container */
+.skillsContainer {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 2rem;
+  position: relative;
+}
+
+/* Infinite Scroll Wrapper */
+.skill--scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: scrollSkills 30s linear infinite;
+}
+
+.skill--scroll::after {
+  content: "";
+  display: block;
+  width: 100%;
+}
+
+@keyframes scrollSkills {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Skill Box */
+.skill--box {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 15px rgba(180, 90, 255, 0.3),
+              inset 0 0 10px rgba(180, 90, 255, 0.2);
+  border-radius: 15px;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  flex-shrink: 0;
+  margin-right: 2rem;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.skill--box:hover {
+  transform: scale(1.15);
+  background: rgba(180, 90, 255, 0.15);
+  box-shadow: 0 12px 30px rgba(187, 134, 252, 0.5);
+}
+
+.skill--box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  background: linear-gradient(45deg, #b5179e, #7209b7, #4361ee);
+  opacity: 0.1;
+  transition: opacity 0.4s ease;
+}
+
+.skill--box:hover::before {
+  opacity: 0.3;
+}
+
+.skill--box > img {
+  height: 50px;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill--box:hover > img {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #b5179e, 0 0 20px #7209b7;
+}
+
+.skill--box h3 {
+  font-family: var(--primaryFont, 'Poppins', sans-serif);
+  font-weight: 500;
+  font-size: 22px;
+  text-align: center;
+  color: #e0d4ff;
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.skill--box:hover h3 {
+  color: #fff;
+  text-shadow: 0 0 10px #b5179e,
+               0 0 15px #7209b7,
+               0 0 20px #4361ee;
+}
+
+/* Responsive */
+@media screen and (max-width: 992px) {
+  .skillsHeader h2 { font-size: 3.2rem; }
+  .skill--box { width: 150px; height: 150px; padding: 1.5rem 1rem; }
+  .skill--box > img { height: 45px; }
+  .skill--box h3 { font-size: 20px; }
+}
+
+@media screen and (max-width: 800px) {
+  .skillsHeader h2 { font-size: 3rem; }
+}
+
+@media screen and (max-width: 600px) {
+  .skillsHeader h2 { font-size: 2.5rem; }
+  .skill--box { width: 135px; height: 135px; }
+  .skill--box > img { height: 40px; }
+  .skill--box h3 { font-size: 18px; }
+}

@@ -1,0 +1,183 @@
+/* --- FINAL ENHANCED ABOUT SECTION CSS --- */
+
+:root {
+  --primaryFont: 'Poppins', sans-serif;
+  --color-bg-main: #5a189a;
+  --color-accent-gold: #ffb84d;
+  --color-accent-light: #ffffff;
+}
+
+/* ✨ Main Section */
+.about {
+  min-height: 100vh;
+  position: relative;
+   background: linear-gradient(145deg, #3a0d46, #5a189a);
+  background-size: 400% 400%;
+  animation: gradientFlow 10s ease infinite;
+  color: var(--color-accent-light);
+  overflow: hidden;
+  padding-bottom: 4rem;
+  font-family: var(--primaryFont);
+}
+
+/* 🌈 Decorative Line */
+.about .line-styling {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 50px;
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+}
+
+.about .line-styling .style-circle {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--color-accent-gold);
+  box-shadow: 0 0 15px var(--color-accent-gold);
+  transition: 0.3s ease;
+}
+
+.about .line-styling .style-circle:hover {
+  transform: scale(1.4);
+  box-shadow: 0 0 25px var(--color-accent-light);
+}
+
+.about .line-styling .style-line {
+  width: 95%;
+  height: 5px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--color-accent-gold), var(--color-accent-light));
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+/* 🧩 Layout */
+.about-body {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding-top: 10rem;
+  height: fit-content;
+  gap: 5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 90%;
+}
+
+/* 📄 Description Section */
+.about-description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 0.6;
+  width: 100%;
+  padding: 25px 30px;
+  border-left: 5px solid var(--color-accent-gold);
+  box-shadow: -5px 0 20px rgba(255, 196, 0, 0.15);
+  animation: slideInLeft 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  opacity: 0;
+}
+
+.about-description > h2 {
+  margin-bottom: 25px;
+  font-size: 4rem;
+  font-weight: 800;
+  font-family: var(--primaryFont);
+  background: linear-gradient(90deg, #ffb84d, #ffffff);
+  -webkit-background-clip: text;   /* ✅ For Chrome, Safari, Edge */
+  -moz-background-clip: text;      /* ✅ For Firefox (partial support) */
+  background-clip: text;
+  -webkit-text-fill-color: transparent; /* ✅ Makes the gradient visible */
+  color: transparent;                    /* Backup for other browsers */
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.about-description > p {
+  font-size: 1.25rem;
+  color: #f1f1f1;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* 🖼️ Image Section */
+.about-img {
+  flex: 0.4;
+  text-align: center;
+  animation: slideInRight 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  opacity: 0;
+}
+
+.about-img > img {
+  width: 420px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(255, 255, 255, 0.4);
+  border: 3px solid var(--color-accent-gold);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.about-img > img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 45px var(--color-accent-gold), 0 0 25px var(--color-accent-light);
+}
+
+/* 🎞️ Animations */
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-100px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(100px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 📱 Responsive Design */
+@media (min-width: 992px) and (max-width: 1380px) {
+  .about-body { gap: 3rem; }
+  .about-description > h2 { font-size: 3.5rem; }
+  .about-description > p { font-size: 1.1rem; }
+  .about-img > img { width: 350px; }
+}
+
+@media screen and (max-width: 992px) {
+  .about-body {
+    flex-direction: column-reverse;
+    padding-top: 6rem;
+    gap: 3rem;
+  }
+  .about-description {
+    border-left: none;
+    text-align: center;
+    align-items: center;
+    animation: fadeIn 1.2s ease forwards;
+  }
+  .about-description > h2 { font-size: 3rem; }
+  .about-description > p { font-size: 1.1rem; text-align: center; }
+  .about-img > img { width: 300px; }
+}
+
+@media screen and (max-width: 600px) {
+  .about-description > h2 { font-size: 2.4rem; }
+  .about-description > p { font-size: 1rem; }
+  .about-img > img { width: 240px; }
+  .about .line-styling .style-line { height: 4px; }
+}

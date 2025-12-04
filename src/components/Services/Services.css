@@ -1,0 +1,123 @@
+/* ===========================
+   SERVICES SECTION (PURPLE THEME - UPDATED)
+=========================== */
+.services {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4rem 2rem;
+   background: linear-gradient(145deg, #3a0d46, #5a189a);
+  background-size: 400% 400%;
+  animation: servicesBgShift 12s ease infinite;
+  color: #fff;
+  font-family: var(--primaryFont, 'Poppins', sans-serif);
+}
+
+/* Animated background for services section */
+@keyframes servicesBgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Services header */
+.services-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.services-header > h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff4ede, #b5179e, #7209b7, #4895ef);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: servicesHeaderGlow 2s ease-in-out infinite alternate;
+  text-align: center;
+}
+
+/* Glow animation for header */
+@keyframes servicesHeaderGlow {
+  0% { text-shadow: 0 0 10px #b5179e; }
+  50% { text-shadow: 0 0 20px #7209b7, 0 0 25px #b5179e; }
+  100% { text-shadow: 0 0 25px #ff4ede; }
+}
+
+/* Services description */
+.services-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 4rem;
+}
+
+.services-body > p {
+  font-weight: 400;
+  font-size: 1.5rem;
+  width: 60%;
+  text-align: center;
+  margin-bottom: 6rem;
+  color: #f1d7ff;
+  line-height: 1.6;
+  animation: fadeInUp 1s ease forwards;
+  opacity: 0;
+}
+
+/* Services cards container */
+.services-bodycontainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4.5rem;
+  width: 100%;
+}
+
+/* ---------------------------
+   ANIMATIONS
+--------------------------- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------------
+   RESPONSIVE DESIGN
+--------------------------- */
+@media (max-width: 1380px) {
+  .services { padding: 3rem 2rem; }
+  .services-body > p { width: 70%; }
+}
+
+@media (max-width: 992px) {
+  .services { padding: 2rem 1.5rem; }
+  .services-header > h1 { font-size: 3rem; }
+  .services-body > p { font-size: 1.25rem; width: 85%; margin-bottom: 4rem; }
+  .services-bodycontainer { gap: 2.5rem; }
+}
+
+@media (max-width: 800px) {
+  .services { padding: 1.5rem 1rem; }
+  .services-header > h1 { font-size: 2.8rem; margin-bottom: 30px; }
+  .services-body > p { font-size: 1.05rem; width: 95%; margin-bottom: 3rem; }
+  .services-bodycontainer { gap: 2rem; }
+}
+
+@media (max-width: 600px) {
+  .services { padding: 1rem 0.5rem; }
+  .services-header > h1 { font-size: 2.5rem; margin-bottom: 20px; }
+  .services-body > p { width: 80%; }
+  .services-bodycontainer { gap: 1rem; }
+}
+
+@media (max-width: 400px) {
+  .services-header > h1 { font-size: 2.2rem; }
+  .services-body > p { font-size: 0.95rem; }
+}

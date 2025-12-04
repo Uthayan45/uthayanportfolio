@@ -1,0 +1,219 @@
+/* ===========================
+        NAVBAR MAIN STYLE
+=========================== */
+.navbar {
+    height: 6.5rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+}
+
+/* ===========================
+        NAVBAR CONTAINER
+=========================== */
+.navbar--container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    margin-top: 1rem;
+}
+
+/* ===========================
+          LOGO / NAME
+=========================== */
+.navbar--container > h1 {
+    font-family: 'BestermindRegular';
+    color: var(--primary-2);
+    font-size: 2.5rem;
+    user-select: none;
+}
+
+/* ===========================
+          DRAWER LINKS
+=========================== */
+.navLink--container {
+    margin-top: 5rem;
+}
+
+/* ===========================
+          DRAWER BLUR
+=========================== */
+.drawer > .MuiBackdrop-root {
+    background: rgba(33, 33, 33, 0.15) !important;
+    backdrop-filter: blur(20px) !important;
+}
+
+/* ===========================
+         RESPONSIVE (TABLET)
+=========================== */
+@media (max-width:1100px) {
+    .navbar--container {
+        padding: 0 2rem;
+    }
+    .navbar--container > h1 {
+        font-size: 2.2rem;
+    }
+    .nav-menu {
+        font-size: 2.2rem;
+        margin-top: -1.5rem;
+    }
+}
+
+/* ===========================
+         RESPONSIVE (MID)
+=========================== */
+@media (max-width:800px) {
+    .navLink--container {
+        margin-top: 3rem;
+    }
+}
+
+/* ===========================
+        RESPONSIVE (MOBILE)
+=========================== */
+@media (max-width:600px) {
+
+    .navLink--container {
+        margin-top: 2rem;
+    }
+
+    .navbar--container {
+        padding: 0 1.5rem;
+    }
+
+    .navbar--container > h1 {
+        font-size: 2rem;
+    }
+
+    .nav-menu {
+        color: var(--primary-2);
+    }
+
+    .nav-menu:hover {
+        color: var(--primary-2);
+    }
+
+    .MuiDrawer-paper {
+        border-radius: 0 !important;
+    }
+
+    /* FIXED drawer buttons for mobile */
+    .navLink--container a div {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1rem;
+        border-radius: 12px;
+
+        background: linear-gradient(135deg, #6A11CB, #2575FC);
+    }
+
+    .navLink--container a div svg {
+        font-size: 1.6rem;
+        color: #fff;
+    }
+
+    .navLink--container a div span {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #fff;
+    }
+}
+
+/* ===========================
+  VERY SMALL DEVICES (320–480px)
+=========================== */
+@media only screen 
+and (min-device-width: 320px) 
+and (max-device-width: 480px) {
+
+    .navbar {
+        height: 5rem;
+    }
+
+    .navbar--container {
+        padding: 0 1rem;
+        margin-top: 0;
+    }
+
+    .navbar--container > h1 {
+        font-size: 1.6rem;
+    }
+
+    .navLink--container {
+        margin-top: 1.5rem;
+    }
+
+    .navLink--container a div {
+        padding: 0.9rem 1rem;
+        gap: 0.8rem;
+    }
+
+    .navLink--container a div span {
+        font-size: 1rem;
+    }
+}
+
+/* ===========================
+   ENHANCED DRAWER BUTTON UI
+=========================== */
+
+.navLink--container a div {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.3s ease !important;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+
+    background: linear-gradient(135deg, #6A11CB, #2575FC);
+}
+
+.navLink--container a div:hover {
+    transform: translateY(-3px) scale(1.02);
+    background: linear-gradient(135deg, #8e2de2, #4a00e0);
+}
+
+.navLink--container a div::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.35),
+        transparent
+    );
+    transition: 0.6s;
+}
+
+.navLink--container a div:hover::before {
+    left: 100%;
+}
+
+.navLink--container a div svg {
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+.navLink--container a div span {
+    color: #fff;
+    transition: 0.3s ease;
+}
+
+.navLink--container a div:hover span {
+    letter-spacing: 1px;
+}
